@@ -1,6 +1,6 @@
 {
-  "name": "tcg/voyager",
-  "description": "A Laravel Admin Package for The Control Group to make your life easier and steer your project in the right direction",
+  "name": "vitoo/voyager",
+  "description": "Fork de Voyager (tcg/voyager 1.8) compatible Laravel 11 à 13, avec correctifs de sécurité (CVE-2025-32931, CVE-2024-55415, CVE-2024-55416, CVE-2024-55417)",
   "keywords": [
     "laravel",
     "admin",
@@ -9,8 +9,8 @@
   "license": "MIT",
   "homepage": "https://voyager.devdojo.com/",
   "support": {
-    "issues": "https://github.com/the-control-group/voyager/issues",
-    "source": "https://github.com/the-control-group/voyager"
+    "issues": "https://github.com/vitoo/voyager/issues",
+    "source": "https://github.com/vitoo/voyager"
   },
   "authors": [
     {
@@ -60,5 +60,8 @@
     "post-autoload-dump": [
       "@php vendor/bin/testbench package:discover --ansi"
     ]
+  },
+  "replace": {
+    "tcg/voyager": "self.version"
   }
 }

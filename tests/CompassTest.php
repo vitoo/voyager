@@ -61,6 +61,7 @@ class CompassTest extends TestCase
     public function testCanExecuteCommand()
     {
         $this->enableCompass();
+        $this->app['config']->set('voyager.compass_allowed_commands', ['make:model']);
 
         $response = $this->post(route('voyager.compass.index'), [
             'command' => 'make:model',
@@ -77,7 +78,7 @@ class CompassTest extends TestCase
             'command' => 'unknown:command',
             'args'    => 'AnArgument',
         ]);
-        $this->assertStringContainsString('The command &quot;unknown:command&quot; does not exist.', $response->response->content());
+        $this->assertStringContainsString('Command not allowed.', $response->response->content());
     }
 
     public function testCanDeleteLaravelLog()
