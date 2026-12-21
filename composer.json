@@ -1,6 +1,6 @@
 {
   "name": "vitoo/voyager",
-  "description": "Fork de Voyager (tcg/voyager 1.8) compatible Laravel 11 à 13, avec correctifs de sécurité (CVE-2025-32931, CVE-2024-55415, CVE-2024-55416, CVE-2024-55417)",
+  "description": "Fork of Voyager (tcg/voyager 1.8) compatible with Laravel 11 to 13, with security fixes (CVE-2025-32931, CVE-2024-55415, CVE-2024-55416, CVE-2024-55417)",
   "keywords": [
     "laravel",
     "admin",
