@@ -6,6 +6,7 @@ use Artisan;
 use Exception;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class VoyagerCompassController extends Controller
 {
@@ -30,7 +31,7 @@ class VoyagerCompassController extends Controller
 
         if ($this->request->input('log')) {
             $active_tab = 'logs';
-            LogViewer::setFile(base64_decode($this->request->input('log')));
+            LogViewer::setFile($this->decodeLogName($this->request->input('log')));
         }
 
         if ($this->request->input('logs')) {
@@ -40,13 +41,13 @@ class VoyagerCompassController extends Controller
         if ($this->request->input('download')) {
             $active_tab = 'logs';
 
-            return $this->download(LogViewer::pathToLogFile(base64_decode($this->request->input('download'))));
+            return $this->download(LogViewer::pathToLogFile($this->decodeLogName($this->request->input('download'))));
         } elseif ($this->request->has('del')) {
             $active_tab = 'logs';
-            app('files')->delete(LogViewer::pathToLogFile(base64_decode($this->request->input('del'))));
+            app('files')->delete(LogViewer::pathToLogFile($this->decodeLogName($this->request->input('del'))));
 
             return redirect($this->request->url().'?logs=true')->with([
-                'message'    => __('voyager::compass.logs.delete_success').' '.base64_decode($this->request->input('del')),
+                'message'    => __('voyager::compass.logs.delete_success').' '.$this->decodeLogName($this->request->input('del')),
                 'alert-type' => 'success',
             ]);
         } elseif ($this->request->has('delall')) {
@@ -64,15 +65,20 @@ class VoyagerCompassController extends Controller
         $artisan_output = '';
 
         if ($request->isMethod('post')) {
-            $command = $request->command;
-            $args = $request->args;
-            $args = (isset($args)) ? ' '.$args : '';
+            $command = (string) $request->command;
+            $args = (string) $request->args;
 
-            try {
-                Artisan::call($command.$args);
-                $artisan_output = Artisan::output();
-            } catch (Exception $e) {
-                $artisan_output = $e->getMessage();
+            if (!in_array($command, config('voyager.compass_allowed_commands', []), true)) {
+                $artisan_output = 'Command not allowed.';
+            } elseif ($args !== '' && !preg_match('/^[A-Za-z0-9_:.=\/ -]+$/', $args)) {
+                $artisan_output = 'Invalid arguments.';
+            } else {
+                try {
+                    Artisan::call($command.($args !== '' ? ' '.$args : ''));
+                    $artisan_output = Artisan::output();
+                } catch (Exception $e) {
+                    $artisan_output = $e->getMessage();
+                }
             }
             $active_tab = 'commands';
         }
@@ -85,6 +91,24 @@ class VoyagerCompassController extends Controller
         $commands = $this->getArtisanCommands();
 
         return view('voyager::compass.index', compact('logs', 'files', 'current_file', 'active_tab', 'commands', 'artisan_output'))->with($message);
+    }
+
+    /**
+     * Decodes a base64 log file name and only accepts a bare "*.log" file name.
+     *
+     * @param mixed $encoded
+     *
+     * @return string
+     */
+    private function decodeLogName($encoded)
+    {
+        $name = is_string($encoded) ? base64_decode($encoded, true) : false;
+
+        if ($name === false || !preg_match('/^[A-Za-z0-9._-]+\.log$/', $name) || str_contains($name, '..')) {
+            throw new NotFoundHttpException();
+        }
+
+        return $name;
     }
 
     private function getArtisanCommands()
@@ -214,14 +238,10 @@ class LogViewer
     {
         $logsPath = storage_path('logs');
 
-        if (app('files')->exists($file)) { // try the absolute path
-            return $file;
-        }
+        $file = $logsPath.'/'.basename($file);
 
-        $file = $logsPath.'/'.$file;
-
-        // check if requested file is really in the logs directory
-        if (dirname($file) !== $logsPath) {
+        // check if requested file is really a log file in the logs directory
+        if (dirname($file) !== $logsPath || !preg_match('/\.log$/', $file) || !app('files')->exists($file)) {
             throw new \Exception('No such log file');
         }
 

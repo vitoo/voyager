@@ -221,6 +221,9 @@ return [
     // Activate compass when environment is NOT local
     'compass_in_production' => false,
 
+    // Artisan commands that may be run from Compass (exact names). Empty = the Commands tab runs nothing.
+    'compass_allowed_commands' => [],
+
     'media' => [
         // The allowed mimetypes to be uploaded through the media-manager.
         // 'allowed_mimetypes' => '*', //All types can be uploaded

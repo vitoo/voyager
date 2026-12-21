@@ -221,17 +221,48 @@ class VoyagerMediaController extends Controller
         return compact('success', 'error');
     }
 
+    /**
+     * True if any dot-separated part of the file name is an executable or active-content extension.
+     */
+    private function hasForbiddenExtension(string $fileName): bool
+    {
+        $forbidden = '/^(php\d*|phtml|pht|phps|phar|pgif|inc|cgi|pl|py|rb|sh|bash|jsp|jspx|asp|aspx|exe|bat|cmd|htaccess|htpasswd|user\.ini|html?|xhtml|svg|svgz|js|mjs)$/i';
+
+        foreach (explode('.', $fileName) as $part) {
+            if (preg_match($forbidden, trim($part))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * True if the value tries to leave the target directory or contains control characters.
+     */
+    private function isUnsafePath(string $path): bool
+    {
+        return str_contains($path, '..') || str_contains($path, '\\') || preg_match('/[\x00-\x1f]/', $path) === 1;
+    }
+
     public function upload(Request $request)
     {
         // Check permission
         $this->authorize('browse_media');
 
-        $extension = $request->file->getClientOriginalExtension();
-        $name = Str::replaceLast('.'.$extension, '', $request->file->getClientOriginalName());
+        $extension = strtolower($request->file->getClientOriginalExtension());
+        $name = Str::replaceLast('.'.$request->file->getClientOriginalExtension(), '', $request->file->getClientOriginalName());
         $details = json_decode($request->get('details') ?? '{}');
-        $absolute_path = Storage::disk($this->filesystem)->path($request->upload_path);
 
         try {
+            if ($this->hasForbiddenExtension($request->file->getClientOriginalName()) || $this->hasForbiddenExtension($extension)) {
+                throw new Exception(__('voyager::generic.mimetype_not_allowed'));
+            }
+
+            if ($this->isUnsafePath((string) $request->upload_path)) {
+                throw new Exception(__('voyager::media.error_moving'));
+            }
+
             $realPath = Storage::disk($this->filesystem)->path('/');
 
             $allowedMimeTypes = config('voyager.media.allowed_mimetypes', '*');
@@ -255,6 +286,10 @@ class VoyagerMediaController extends Controller
                         return Str::random($random[1]);
                     }, $name);
                 }
+            }
+
+            if ($this->isUnsafePath((string) $name) || $this->hasForbiddenExtension((string) $name)) {
+                throw new Exception(__('voyager::generic.mimetype_not_allowed'));
             }
 
             $file = $request->file->storeAs($request->upload_path, $name.'.'.$extension, $this->filesystem);
