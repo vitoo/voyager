@@ -3,16 +3,29 @@
 namespace TCG\Voyager\Commands;
 
 use Illuminate\Foundation\Console\ModelMakeCommand;
-use Symfony\Component\Console\Input\InputOption;
 
 class MakeModelCommand extends ModelMakeCommand
 {
     /**
-     * The console command name.
+     * The name and signature of the console command (Laravel 13 builds the command from its signature, not from $name/getOptions()).
      *
      * @var string
      */
-    protected $name = 'voyager:make:model';
+    protected $signature = 'voyager:make:model
+                    {name : The name of the model}
+                    {--d|softdelete : Add soft-delete field to Model}
+                    {--a|all : Generate a migration, seeder, factory, policy, resource controller, and form request classes for the model}
+                    {--c|controller : Create a new controller for the model}
+                    {--f|factory : Create a new factory for the model}
+                    {--force : Create the class even if the model already exists}
+                    {--m|migration : Create a new migration file for the model}
+                    {--morph-pivot : Indicates if the generated model should be a custom polymorphic intermediate table model}
+                    {--policy : Create a new policy for the model}
+                    {--s|seed : Create a new seeder for the model}
+                    {--p|pivot : Indicates if the generated model should be a custom intermediate table model}
+                    {--r|resource : Indicates if the generated controller should be a resource controller}
+                    {--api : Indicates if the generated controller should be an API resource controller}
+                    {--R|requests : Create new form request classes and use them in the resource controller}';
 
     /**
      * The console command description.
@@ -65,19 +78,5 @@ class MakeModelCommand extends ModelMakeCommand
         $stub = str_replace('//DummySDTrait', $trait, $stub);
 
         return $this;
-    }
-
-    /**
-     * Get the console command options.
-     *
-     * @return array
-     */
-    protected function getOptions()
-    {
-        $options = [
-            ['softdelete', 'd', InputOption::VALUE_NONE, 'Add soft-delete field to Model'],
-        ];
-
-        return array_merge($options, parent::getOptions());
     }
 }

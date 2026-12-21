@@ -70,6 +70,13 @@ class CompassTest extends TestCase
         $this->assertStringContainsString('created successfully.', $response->response->content());
     }
 
+    public function testVoyagerMakeModelCommandAddsSoftDeletes()
+    {
+        $this->assertSame(0, $this->artisan('voyager:make:model', ['name' => 'TestModel', '--softdelete' => true]));
+
+        $this->assertStringContainsString('use SoftDeletes;', file_get_contents(base_path('app/Models/TestModel.php')));
+    }
+
     public function testCannotExecuteUnknownCommand()
     {
         $this->enableCompass();

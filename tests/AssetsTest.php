@@ -2,6 +2,8 @@
 
 namespace TCG\Voyager\Tests;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use Illuminate\Support\Facades\Auth;
 
 class AssetsTest extends TestCase
@@ -25,23 +27,19 @@ class AssetsTest extends TestCase
 
     public static function urlProvider()
     {
-        return [
-            [
-                '../dummy_content/pages/page1.jpg',
-                '..../dummy_content/pages/page1.jpg',
-                'images/../../dummy_content/pages/page1.jpg',
-                '....//dummy_content/pages/page1.jpg',
-                '..\dummy_content/pages/page1.jpg',
-                '....\dummy_content/pages/page1.jpg',
-                'images/..\..\dummy_content/pages/page1.jpg',
-                'images/....\\....\\dummy_content/pages/page1.jpg',
-            ],
-        ];
+        return array_map(fn ($url) => [$url], [
+            '../dummy_content/pages/page1.jpg',
+            '..../dummy_content/pages/page1.jpg',
+            'images/../../dummy_content/pages/page1.jpg',
+            '....//dummy_content/pages/page1.jpg',
+            '..\dummy_content/pages/page1.jpg',
+            '....\dummy_content/pages/page1.jpg',
+            'images/..\..\dummy_content/pages/page1.jpg',
+            'images/....\\....\\dummy_content/pages/page1.jpg',
+        ]);
     }
 
-    /**
-     * @dataProvider  urlProvider
-     */
+    #[DataProvider('urlProvider')]
     public function testCannotOpenFileOutsideAssets($url)
     {
         $response = $this->call('GET', route('voyager.dashboard').$this->prefix.$url);
