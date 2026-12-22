@@ -439,6 +439,12 @@ parameters:
 			path: src/Models/MenuItem.php
 
 		-
+			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Page\:\:\$author_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Page.php
+
+		-
 			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Page\:\:\$translatorMethods\.$#'
 			identifier: property.notFound
 			count: 1
@@ -461,6 +467,12 @@ parameters:
 			identifier: new.static
 			count: 1
 			path: src/Models/Page.php
+
+		-
+			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Post\:\:\$author_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Post.php
 
 		-
 			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Post\:\:\$translatorMethods\.$#'
