@@ -94,6 +94,6 @@ abstract class SchemaManager
      */
     public static function listTableNames(): array
     {
-        return Schema::getTableListing(schemaQualified: false);
+        return collect(Schema::getTables())->pluck('name')->values()->all();
     }
 }
