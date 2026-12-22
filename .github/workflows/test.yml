@@ -32,7 +32,9 @@ jobs:
           coverage: none
 
       - name: Install Composer dependencies
-        run: composer require "illuminate/support:${{ matrix.laravel }}" --no-interaction --no-progress
+        run: |
+          composer require --dev "laravel/framework:${{ matrix.laravel }}" --no-update
+          composer update --no-interaction --no-progress
 
       - name: Show Laravel version
         run: composer show laravel/framework
@@ -55,7 +57,9 @@ jobs:
           coverage: pcov
 
       - name: Install Composer dependencies
-        run: composer require "illuminate/support:13.*" --no-interaction --no-progress
+        run: |
+          composer require --dev "laravel/framework:13.*" --no-update
+          composer update --no-interaction --no-progress
 
       - name: Run tests with coverage
         run: ./vendor/bin/phpunit --coverage-text --coverage-filter src
