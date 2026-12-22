@@ -192,11 +192,6 @@ class TranslationsTableSeeder extends Seeder
             $this->trans('pt', $this->arr($_tpl, $_item->id), 'Menus');
         }
 
-        $_item = $this->findMenuItem(__('voyager::seeders.menu_items.database'));
-        if ($_item->exists) {
-            $this->trans('pt', $this->arr($_tpl, $_item->id), 'Base de dados');
-        }
-
         $_item = $this->findMenuItem(__('voyager::seeders.menu_items.settings'));
         if ($_item->exists) {
             $this->trans('pt', $this->arr($_tpl, $_item->id), 'Configurações');
