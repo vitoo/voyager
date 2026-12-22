@@ -14,8 +14,14 @@
   },
   "authors": [
     {
+      "name": "vitoo",
+      "email": "fb@vito.fr.nf",
+      "role": "Maintainer of this fork"
+    },
+    {
       "name": "Tony Lea",
-      "email": "tony.lea@thecontrolgroup.com"
+      "email": "tony.lea@thecontrolgroup.com",
+      "role": "Original author"
     }
   ],
   "require": {

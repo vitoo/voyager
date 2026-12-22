@@ -75,8 +75,9 @@ class VoyagerMediaController extends Controller
                     continue;
                 }
                 // Its a thumbnail and thumbnails should be hidden
-                if (Str::endsWith($item['path'], $thumbnail_names)) {
-                    $thumbnails[] = $item;
+                $itemFilename = pathinfo($item['path'], PATHINFO_FILENAME);
+                if (Str::endsWith($itemFilename, $thumbnail_names)) {
+                    $thumbnails[] = ['path' => $item['path'], 'filename' => $itemFilename];
                     continue;
                 }
                 $mime = 'file';
