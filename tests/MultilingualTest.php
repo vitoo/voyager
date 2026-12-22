@@ -83,6 +83,36 @@ class MultilingualTest extends TestCase
         $this->assertEquals('Lorem Ipsum Post', $model->getOriginalAttribute('title'));
     }
 
+    public function testTranslatorArrayAccessAndJsonSerialization()
+    {
+        $model = TranslatableModel::first()->translate('da');
+
+        $this->assertTrue(isset($model['title']));
+        $this->assertFalse(isset($model['unknown']));
+        $this->assertEquals('Lorem Ipsum Post', $model['title']);
+
+        $model['title'] = 'Danish Title';
+        $this->assertEquals('Danish Title', $model->title);
+        $this->assertTrue($model->getRawAttributes()['title']['modified']);
+
+        unset($model['title']);
+        $this->assertFalse(isset($model['title']));
+
+        $this->assertIsArray($model->jsonSerialize());
+    }
+
+    public function testSettingANonTranslatableAttributeWritesOnTheModel()
+    {
+        $post = TranslatableModel::first();
+        $model = $post->translate('da');
+
+        $model->slug = 'new-slug';
+        $model['seo_title'] = 'New SEO title';
+
+        $this->assertEquals('new-slug', $post->slug);
+        $this->assertEquals('New SEO title', $post->seo_title);
+    }
+
     public function testSavingNonExistingTranslatorModel()
     {
         $model = TranslatableModel::first()->translate('da');
