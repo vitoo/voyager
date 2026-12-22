@@ -17,7 +17,7 @@ class MultipleImage extends BaseType
         $files = $this->request->file($this->row->field);
 
         if (!$files) {
-            return;
+            return null;
         }
 
         foreach ($files as $file) {

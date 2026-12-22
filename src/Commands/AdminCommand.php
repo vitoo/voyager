@@ -54,7 +54,7 @@ class AdminCommand extends Command
 
         // the user not returned
         if (!$user) {
-            exit;
+            return;
         }
 
         // Get or create role
@@ -112,7 +112,7 @@ class AdminCommand extends Command
      *
      * @param bool $create
      *
-     * @return \Illuminate\Database\Eloquent\Model
+     * @return \Illuminate\Database\Eloquent\Model|null
      */
     protected function getUser($create = false)
     {
@@ -137,14 +137,14 @@ class AdminCommand extends Command
             if ($model::where('email', $email)->exists()) {
                 $this->info("Can't create user. User with the email ".$email.' exists already.');
 
-                return;
+                return null;
             }
 
             // Passwords don't match
             if ($password != $confirmPassword) {
                 $this->info("Passwords don't match");
 
-                return;
+                return null;
             }
 
             $this->info('Creating admin account');

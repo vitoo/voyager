@@ -274,16 +274,12 @@ class LogViewer
         }
 
         if (app('files')->size(self::$file) > self::MAX_FILE_SIZE) {
-            return;
+            return null;
         }
 
         $file = app('files')->get(self::$file);
 
         preg_match_all($pattern, $file, $headings);
-
-        if (!is_array($headings)) {
-            return $log;
-        }
 
         $log_data = preg_split($pattern, $file);
 
@@ -328,7 +324,7 @@ class LogViewer
         $files = glob(storage_path().'/logs/*.log');
         $files = array_reverse($files);
         $files = array_filter($files, 'is_file');
-        if ($basename && is_array($files)) {
+        if ($basename) {
             foreach ($files as $k => $file) {
                 $files[$k] = basename($file);
             }

@@ -13,18 +13,6 @@ parameters:
 			path: src/Commands/AdminCommand.php
 
 		-
-			message: '#^Method TCG\\Voyager\\Commands\\AdminCommand\:\:getUser\(\) should return Illuminate\\Database\\Eloquent\\Model but empty return statement found\.$#'
-			identifier: return.empty
-			count: 2
-			path: src/Commands/AdminCommand.php
-
-		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 1
-			path: src/Commands/AdminCommand.php
-
-		-
 			message: '#^Method TCG\\Voyager\\Database\\Schema\\SchemaManager\:\:describeTable\(\) should return Illuminate\\Support\\Collection\<string, array\<string, mixed\>\> but returns Illuminate\\Support\\Collection\<string, array\{name\: string, field\: string, type\: string, null\: string, key\: string\|null, default\: mixed, extra\: string, comment\: string\|null, \.\.\.\}\>\.$#'
 			identifier: return.type
 			count: 1
@@ -49,18 +37,6 @@ parameters:
 			path: src/Helpers/helperSlugify.php
 
 		-
-			message: '#^Function isBreadSlugAutoGenerator\(\) should return string\|null but return statement is missing\.$#'
-			identifier: return.missing
-			count: 1
-			path: src/Helpers/helperSlugify.php
-
-		-
-			message: '#^Function isFieldSlugAutoGenerator\(\) should return string\|null but empty return statement found\.$#'
-			identifier: return.empty
-			count: 1
-			path: src/Helpers/helperSlugify.php
-
-		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\:\:\$field\.$#'
 			identifier: property.notFound
 			count: 1
@@ -79,100 +55,10 @@ parameters:
 			path: src/Helpers/helperTranslations.php
 
 		-
-			message: '#^Variable \$model in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.variable
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
 			count: 1
 			path: src/Helpers/helperTranslations.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/ContentTypes/Checkbox.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/ContentTypes/Coordinates.php
-
-		-
-			message: '#^Method TCG\\Voyager\\Http\\Controllers\\ContentTypes\\Coordinates\:\:handle\(\) should return Illuminate\\Contracts\\Database\\Query\\Expression\|string\|null but empty return statement found\.$#'
-			identifier: return.empty
-			count: 1
-			path: src/Http/Controllers/ContentTypes/Coordinates.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 2
-			path: src/Http/Controllers/ContentTypes/File.php
-
-		-
-			message: '#^Method TCG\\Voyager\\Http\\Controllers\\ContentTypes\\File\:\:handle\(\) should return string\|null but empty return statement found\.$#'
-			identifier: return.empty
-			count: 1
-			path: src/Http/Controllers/ContentTypes/File.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 2
-			path: src/Http/Controllers/ContentTypes/Image.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/ContentTypes/MultipleCheckbox.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/ContentTypes/MultipleImage.php
-
-		-
-			message: '#^Method TCG\\Voyager\\Http\\Controllers\\ContentTypes\\MultipleImage\:\:handle\(\) should return string\|null but empty return statement found\.$#'
-			identifier: return.empty
-			count: 1
-			path: src/Http/Controllers/ContentTypes/MultipleImage.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 2
-			path: src/Http/Controllers/ContentTypes/Password.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/ContentTypes/Relationship.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/ContentTypes/SelectMultiple.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/ContentTypes/Text.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/ContentTypes/Timestamp.php
-
-		-
-			message: '#^Cannot call method filter\(\) on array\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Http/Controllers/Controller.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$deleteRows\.$#'
@@ -183,12 +69,6 @@ parameters:
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rows\.$#'
 			identifier: property.notFound
-			count: 1
-			path: src/Http/Controllers/VoyagerBaseController.php
-
-		-
-			message: '#^Argument of an invalid type Illuminate\\Database\\Eloquent\\Model supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
 			count: 1
 			path: src/Http/Controllers/VoyagerBaseController.php
 
@@ -205,31 +85,7 @@ parameters:
 			path: src/Http/Controllers/VoyagerBaseController.php
 
 		-
-			message: '#^Parameter \#2 \$rows of method TCG\\Voyager\\Http\\Controllers\\VoyagerBaseController\:\:deleteBreadImages\(\) expects Illuminate\\Database\\Eloquent\\Model, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/VoyagerBaseController.php
-
-		-
-			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Http/Controllers/VoyagerCompassController.php
-
-		-
-			message: '#^Call to function is_array\(\) with array\{list\<string\>\} will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Http/Controllers/VoyagerCompassController.php
-
-		-
-			message: '#^Method TCG\\Voyager\\Http\\Controllers\\LogViewer\:\:all\(\) should return array\|null but empty return statement found\.$#'
-			identifier: return.empty
-			count: 1
-			path: src/Http/Controllers/VoyagerCompassController.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Filesystem\\FilesystemAdapter\:\:addPlugin\(\)\.$#'
+			message: '#^Call to an undefined method League\\Flysystem\\StorageAttributes\:\:fileSize\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: src/Http/Controllers/VoyagerMediaController.php
@@ -289,24 +145,6 @@ parameters:
 			path: src/Models/Category.php
 
 		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$data_type_id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/DataRow.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$field\.$#'
-			identifier: property.notFound
-			count: 3
-			path: src/Models/DataRow.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$order\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/DataRow.php
-
-		-
 			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataRow\:\:\$translatorMethods\.$#'
 			identifier: property.notFound
 			count: 1
@@ -329,24 +167,6 @@ parameters:
 			identifier: new.static
 			count: 1
 			path: src/Models/DataRow.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataType\:\:\$generate_permissions\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/DataType.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataType\:\:\$model_name\.$#'
-			identifier: property.notFound
-			count: 4
-			path: src/Models/DataType.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataType\:\:\$name\.$#'
-			identifier: property.notFound
-			count: 3
-			path: src/Models/DataType.php
 
 		-
 			message: '#^Access to an undefined property TCG\\Voyager\\Models\\DataType\:\:\$translatorMethods\.$#'
@@ -373,26 +193,8 @@ parameters:
 			path: src/Models/DataType.php
 
 		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Menu\:\:\$name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/Menu.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Menu\:\:\$parent_items\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/Menu.php
-
-		-
 			message: '#^Call to method Illuminate\\Contracts\\View\\Factory\:\:exists\(\) with ''bootstrap'' will always evaluate to false\.$#'
 			identifier: method.impossibleType
-			count: 1
-			path: src/Models/Menu.php
-
-		-
-			message: '#^Method TCG\\Voyager\\Models\\Menu\:\:display\(\) should return string but returns false\.$#'
-			identifier: return.type
 			count: 1
 			path: src/Models/Menu.php
 
@@ -401,24 +203,6 @@ parameters:
 			identifier: larastan.relationExistence
 			count: 1
 			path: src/Models/Menu.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\MenuItem\:\:\$order\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/MenuItem.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\MenuItem\:\:\$route\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/MenuItem.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\MenuItem\:\:\$url\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/MenuItem.php
 
 		-
 			message: '#^Call to function property_exists\(\) with \$this\(TCG\\Voyager\\Models\\MenuItem\) and ''translatable'' will always evaluate to true\.$#'
@@ -437,12 +221,6 @@ parameters:
 			identifier: new.static
 			count: 1
 			path: src/Models/MenuItem.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Page\:\:\$author_id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/Page.php
 
 		-
 			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Page\:\:\$translatorMethods\.$#'
@@ -467,12 +245,6 @@ parameters:
 			identifier: new.static
 			count: 1
 			path: src/Models/Page.php
-
-		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Post\:\:\$author_id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/Post.php
 
 		-
 			message: '#^Access to an undefined property TCG\\Voyager\\Models\\Post\:\:\$translatorMethods\.$#'
@@ -505,9 +277,9 @@ parameters:
 			path: src/Models/Role.php
 
 		-
-			message: '#^Access to an undefined property TCG\\Voyager\\Models\\User\:\:\$role\.$#'
-			identifier: property.notFound
-			count: 2
+			message: '#^Relation ''permissions'' is not found in TCG\\Voyager\\Models\\Role model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
 			path: src/Models/User.php
 
 		-
@@ -535,12 +307,6 @@ parameters:
 			path: src/Policies/UserPolicy.php
 
 		-
-			message: '#^PHPDoc type array of property TCG\\Voyager\\Providers\\VoyagerEventServiceProvider\:\:\$listen is not covariant with PHPDoc type array\<string, array\<int, string\>\> of overridden property Illuminate\\Foundation\\Support\\Providers\\EventServiceProvider\:\:\$listen\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: src/Providers/VoyagerEventServiceProvider.php
-
-		-
 			message: '#^Trait TCG\\Voyager\\Traits\\Seedable is used zero times and is not analysed\.$#'
 			identifier: trait.unused
 			count: 1
@@ -561,23 +327,5 @@ parameters:
 		-
 			message: '#^Call to an undefined method Illuminate\\Contracts\\Auth\\StatefulGuard\:\:getProvider\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: src/VoyagerServiceProvider.php
-
-		-
-			message: '#^Call to an undefined method TCG\\Voyager\\Alert\:\:title\(\)\.$#'
-			identifier: method.notFound
-			count: 3
-			path: src/VoyagerServiceProvider.php
-
-		-
-			message: '#^Call to function method_exists\(\) with ''Paginator'' and ''useBootstrap'' will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 1
-			path: src/VoyagerServiceProvider.php
-
-		-
-			message: '#^PHPDoc type array of property TCG\\Voyager\\VoyagerServiceProvider\:\:\$policies is not covariant with PHPDoc type array\<class\-string, class\-string\> of overridden property Illuminate\\Foundation\\Support\\Providers\\AuthServiceProvider\:\:\$policies\.$#'
-			identifier: property.phpDocType
 			count: 1
 			path: src/VoyagerServiceProvider.php

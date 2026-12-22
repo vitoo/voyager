@@ -7,6 +7,11 @@ use Illuminate\Support\Facades\Route;
 use TCG\Voyager\Facades\Voyager;
 use TCG\Voyager\Traits\Translatable;
 
+/**
+ * @property int $order
+ * @property string|null $route
+ * @property string $url
+ */
 class MenuItem extends Model
 {
     use Translatable;

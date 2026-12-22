@@ -9,6 +9,10 @@ use TCG\Voyager\Contracts\User as UserContract;
 use TCG\Voyager\Tests\Database\Factories\UserFactory;
 use TCG\Voyager\Traits\VoyagerUser;
 
+/**
+ * @property \TCG\Voyager\Models\Role|null $role
+ * @property \Illuminate\Database\Eloquent\Collection $roles
+ */
 class User extends Authenticatable implements UserContract
 {
     use VoyagerUser, HasFactory;

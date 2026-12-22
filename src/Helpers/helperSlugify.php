@@ -16,6 +16,8 @@ if (!function_exists('isBreadSlugAutoGenerator')) {
                       ? ' data-slug-forceupdate=true'
                       : '');
         }
+
+        return null;
     }
 }
 
@@ -38,7 +40,7 @@ if (!function_exists('isFieldSlugAutoGenerator')) {
         $_row = $_row->where('field', $field)->first();
 
         if (!$_row) {
-            return;
+            return null;
         }
 
         return isBreadSlugAutoGenerator($_row->details);

@@ -186,7 +186,7 @@ abstract class Controller extends BaseController
      * Validates bread POST request.
      *
      * @param array  $data The data
-     * @param array  $rows The rows
+     * @param \Illuminate\Support\Collection $rows The rows
      * @param string $name Name
      * @param int    $id   Id of the record to update
      *
@@ -307,7 +307,7 @@ abstract class Controller extends BaseController
     /**
      * Get fields having validation rules in proper format.
      *
-     * @param array $fieldsConfig
+     * @param \Illuminate\Support\Collection $fieldsConfig
      *
      * @return \Illuminate\Support\Collection
      */

@@ -2,6 +2,9 @@
 
 namespace TCG\Voyager\Contracts;
 
+/**
+ * @property int $id
+ */
 interface User
 {
     public function role();

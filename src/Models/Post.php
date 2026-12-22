@@ -9,6 +9,9 @@ use TCG\Voyager\Facades\Voyager;
 use TCG\Voyager\Traits\Resizable;
 use TCG\Voyager\Traits\Translatable;
 
+/**
+ * @property int $author_id
+ */
 class Post extends Model
 {
     use Translatable;

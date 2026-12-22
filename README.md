@@ -46,7 +46,7 @@ Regression tests for these fixes are in `tests/SecurityFixesTest.php`.
 - `hasPermissionOrFail()` no longer passes `null` as challenge to `UnauthorizedHttpException` (a `TypeError` with recent Symfony versions).
 - Media upload: `exists()` no longer receives an unused second argument, `{random:N}` file names cast `N` to an integer.
 - Static analysis improved: PHPStan level 5 with Larastan went from 325 errors to 0 new ones. Dead code and real bugs were fixed,
-  and the 127 remaining findings (mostly Eloquent magic properties and relations, legacy Translatable code) are recorded in
+  and the 73 remaining findings (mostly Eloquent magic properties and relations, legacy Translatable code) are recorded in
   `phpstan-baseline.neon` so that any new error fails the CI.
 
 Upstream commits `d719fe02` (relation sorting) and the dependency updates of branch 1.8 are not merged.

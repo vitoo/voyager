@@ -9,6 +9,11 @@ use TCG\Voyager\Database\Schema\SchemaManager;
 use TCG\Voyager\Facades\Voyager;
 use TCG\Voyager\Traits\Translatable;
 
+/**
+ * @property string $name
+ * @property string|null $model_name
+ * @property bool $generate_permissions
+ */
 class DataType extends Model
 {
     use Translatable;

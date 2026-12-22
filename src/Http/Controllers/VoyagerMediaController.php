@@ -52,13 +52,7 @@ class VoyagerMediaController extends Controller
         $dir = $this->directory.$folder;
 
         $files = [];
-        if (class_exists(\League\Flysystem\Plugin\ListWith::class)) {
-            $storage = Storage::disk($this->filesystem)->addPlugin(new \League\Flysystem\Plugin\ListWith());
-            $storageItems = $storage->listWith(['mimetype'], $dir);
-        } else {
-            $storage = Storage::disk($this->filesystem);
-            $storageItems = $storage->listContents($dir)->sortByPath()->toArray();
-        }
+        $storageItems = Storage::disk($this->filesystem)->listContents($dir)->sortByPath()->toArray();
 
         foreach ($storageItems as $item) {
             if ($item['type'] == 'dir') {

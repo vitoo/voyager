@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use TCG\Voyager\Traits\Translatable;
 
+/**
+ * @property int $author_id
+ */
 class Page extends Model
 {
     use Translatable;

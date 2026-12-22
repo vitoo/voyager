@@ -10,6 +10,9 @@ use TCG\Voyager\Facades\Voyager;
 
 /**
  * @todo: Refactor this class by using something like MenuBuilder Helper.
+ *
+ * @property string $name
+ * @property \Illuminate\Database\Eloquent\Collection $parent_items
  */
 class Menu extends Model
 {
@@ -48,7 +51,7 @@ class Menu extends Model
      * @param string|null $type
      * @param array       $options
      *
-     * @return string
+     * @return string|false
      */
     public static function display($menuName, $type = null, array $options = [])
     {

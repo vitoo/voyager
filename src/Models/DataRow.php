@@ -5,6 +5,12 @@ namespace TCG\Voyager\Models;
 use Illuminate\Database\Eloquent\Model;
 use TCG\Voyager\Traits\Translatable;
 
+/**
+ * @property string $field
+ * @property int $data_type_id
+ * @property int $order
+ * @property string $type
+ */
 class DataRow extends Model
 {
     use Translatable;

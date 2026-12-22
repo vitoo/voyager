@@ -4,6 +4,11 @@ namespace TCG\Voyager;
 
 use TCG\Voyager\Alert\Components\ComponentInterface;
 
+/**
+ * @method $this title(string $text)
+ * @method $this text(string $text)
+ * @method $this button(string $text, string $class = '')
+ */
 class Alert
 {
     protected $components;

@@ -51,7 +51,7 @@ if (!function_exists('is_bread_translatable')) {
     function is_bread_translatable($model)
     {
         return config('voyager.multilingual.enabled')
-            && isset($model)
+            && $model
             && method_exists($model, 'translatable')
             && $model->translatable();
     }

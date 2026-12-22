@@ -12,7 +12,7 @@ class Coordinates extends BaseType
     public function handle()
     {
         if (empty($coordinates = $this->request->input($this->row->field))) {
-            return;
+            return null;
         }
         //DB::connection()->getPdo()->quote won't work as it quotes the
         // lat/lng, which leads to wrong Geometry type in POINT() MySQL constructor
