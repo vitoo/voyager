@@ -9,7 +9,7 @@ use Intervention\Image\Constraint;
 class MultipleImage extends BaseType
 {
     /**
-     * @return string
+     * @return string|null
      */
     public function handle()
     {

@@ -790,7 +790,7 @@ class VoyagerBaseController extends Controller
     /**
      * Order BREAD items.
      *
-     * @param string $table
+     * @param Request $request
      *
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View|\Illuminate\Http\RedirectResponse
      */

@@ -6,7 +6,7 @@ if (!function_exists('isBreadSlugAutoGenerator')) {
      *
      * @param \stdClass $options
      *
-     * @return string HTML output.
+     * @return string|null HTML output.
      */
     function isBreadSlugAutoGenerator($options)
     {
@@ -27,7 +27,7 @@ if (!function_exists('isFieldSlugAutoGenerator')) {
      * @param Illuminate\Database\Eloquent\Collection $dContent Data type Content
      * @param string                                  $field    Field name
      *
-     * @return string HTML output.
+     * @return string|null HTML output.
      */
     function isFieldSlugAutoGenerator($dType, $dContent, $field)
     {

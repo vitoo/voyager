@@ -20,7 +20,7 @@ class AddBreadPermission
     /**
      * Create Permission for a given BREAD.
      *
-     * @param BreadAdded $event
+     * @param BreadAdded $bread
      *
      * @return void
      */

@@ -187,7 +187,7 @@ abstract class Controller extends BaseController
      *
      * @param array  $data The data
      * @param array  $rows The rows
-     * @param string $slug Slug
+     * @param string $name Name
      * @param int    $id   Id of the record to update
      *
      * @return mixed

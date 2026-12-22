@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 class Coordinates extends BaseType
 {
     /**
-     * @return string|\Illuminate\Database\Query\Expression
+     * @return string|\Illuminate\Contracts\Database\Query\Expression|null
      */
     public function handle()
     {

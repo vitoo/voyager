@@ -28,7 +28,7 @@ class BasePolicy
         /** @var \TCG\Voyager\Contracts\User $user */
         $user = $arguments[0];
 
-        /** @var $model */
+        /** @var \Illuminate\Database\Eloquent\Model $model */
         $model = $arguments[1];
 
         return $this->checkPermission($user, $model, $name);

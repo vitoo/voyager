@@ -1,9 +1,10 @@
-/node_modules
+build
+build/
+composer.lock
 .DS_Store
 .idea
-vendor
-build
 .lock
-composer.lock
-.phpunit.result.cache
+/node_modules
 .phpunit.cache
+.phpunit.result.cache
+vendor

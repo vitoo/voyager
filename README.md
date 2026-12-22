@@ -45,7 +45,9 @@ Regression tests for these fixes are in `tests/SecurityFixesTest.php`.
 - `voyager-assets` returns a 404 instead of an undefined-variable error when no Flysystem path normalizer is found.
 - `hasPermissionOrFail()` no longer passes `null` as challenge to `UnauthorizedHttpException` (a `TypeError` with recent Symfony versions).
 - Media upload: `exists()` no longer receives an unused second argument, `{random:N}` file names cast `N` to an integer.
-- Static analysis (PHPStan level 5 with Larastan): 325 errors before, 139 now, the rest is mostly Eloquent magic properties and relations.
+- Static analysis improved: PHPStan level 5 with Larastan went from 325 errors to 0 new ones. Dead code and real bugs were fixed,
+  and the 127 remaining findings (mostly Eloquent magic properties and relations, legacy Translatable code) are recorded in
+  `phpstan-baseline.neon` so that any new error fails the CI.
 
 Upstream commits `d719fe02` (relation sorting) and the dependency updates of branch 1.8 are not merged.
 
@@ -97,7 +99,15 @@ composer install
 ./vendor/bin/phpunit
 ```
 
-Continuous integration runs the suite on PHP 8.2 to 8.4 with Laravel 11, 12 and 13.
+Test coverage was raised from about 49 % to 75 % of the lines (212 tests, up from 164), with new tests on the media manager,
+BREAD CRUD (browse, search, sort, store, update, delete, mass actions, ordering, relations), image content types,
+the `DataType` model and the security fixes.
+
+```bash
+./vendor/bin/phpstan analyse --memory-limit=2G   # static analysis, level 5
+```
+
+Continuous integration runs the suite on PHP 8.2 to 8.4 with Laravel 11, 12 and 13, plus PHPStan and a coverage report.
 
 ## Usage documentation
 

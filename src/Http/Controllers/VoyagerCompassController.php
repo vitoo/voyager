@@ -257,7 +257,7 @@ class LogViewer
     }
 
     /**
-     * @return array
+     * @return array|null
      */
     public static function all()
     {

@@ -67,3 +67,25 @@ jobs:
 
       - name: Run tests with coverage
         run: ./vendor/bin/phpunit --coverage-text --coverage-filter src
+
+  phpstan:
+    runs-on: ubuntu-latest
+    name: PHPStan level 5 (PHP 8.3 / Laravel 13)
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select PHP version
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, fileinfo, gd
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: |
+          composer require --dev "laravel/framework:13.*" --no-update
+          composer update --no-interaction --no-progress
+
+      - name: Run PHPStan
+        run: ./vendor/bin/phpstan analyse --memory-limit=2G --no-progress

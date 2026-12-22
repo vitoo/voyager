@@ -20,7 +20,7 @@ class AddBreadMenuItem
     /**
      * Create a MenuItem for a given BREAD.
      *
-     * @param BreadAdded $event
+     * @param BreadAdded $bread
      *
      * @return void
      */

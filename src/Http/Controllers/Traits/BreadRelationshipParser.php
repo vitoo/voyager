@@ -35,7 +35,7 @@ trait BreadRelationshipParser
      * @param  $dataTypeContent     Can be either an eloquent Model, Collection or LengthAwarePaginator instance.
      * @param DataType $dataType
      *
-     * @return $dataTypeContent
+     * @return mixed
      */
     protected function resolveRelations($dataTypeContent, DataType $dataType)
     {

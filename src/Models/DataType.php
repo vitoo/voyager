@@ -69,7 +69,7 @@ class DataType extends Model
 
     public function lastRow()
     {
-        return $this->hasMany(Voyager::modelClass('DataRow'))->orderBy('order', 'DESC')->first();
+        return $this->hasMany(Voyager::modelClass('DataRow'))->orderBy('order', 'desc')->first();
     }
 
     public function setGeneratePermissionsAttribute($value)

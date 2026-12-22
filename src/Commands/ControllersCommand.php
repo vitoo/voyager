@@ -51,7 +51,7 @@ class ControllersCommand extends Command
 
     public function fire()
     {
-        return $this->handle();
+        $this->handle();
     }
 
     /**
@@ -68,7 +68,9 @@ class ControllersCommand extends Command
         $appNamespace = app()->getNamespace();
 
         if (!Str::startsWith($namespace, $appNamespace)) {
-            return $this->error('The controllers namespace must start with your application namespace: '.$appNamespace);
+            $this->error('The controllers namespace must start with your application namespace: '.$appNamespace);
+
+            return;
         }
 
         $location = str_replace('\\', DIRECTORY_SEPARATOR, substr($namespace, strlen($appNamespace)));

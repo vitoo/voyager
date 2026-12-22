@@ -12,17 +12,17 @@ abstract class BaseType
     protected $request;
 
     /**
-     * @var
+     * @var string
      */
     protected $slug;
 
     /**
-     * @var
+     * @var \TCG\Voyager\Models\DataRow
      */
     protected $row;
 
     /**
-     * @var
+     * @var object
      */
     protected $options;
 

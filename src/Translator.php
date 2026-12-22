@@ -165,39 +165,43 @@ class Translator implements ArrayAccess, JsonSerializable
         return $this->attributes[$name]['value'];
     }
 
-    public function __set($name, $value)
+    public function __set($name, $value): void
     {
         $this->attributes[$name]['value'] = $value;
 
         if (!in_array($name, $this->model->getTranslatableAttributes())) {
-            return $this->model->$name = $value;
+            $this->model->$name = $value;
+
+            return;
         }
 
         $this->attributes[$name]['modified'] = true;
     }
 
-    public function offsetGet($offset)
+    public function offsetGet($offset): mixed
     {
         return $this->attributes[$offset]['value'];
     }
 
-    public function offsetSet($offset, $value)
+    public function offsetSet($offset, $value): void
     {
         $this->attributes[$offset]['value'] = $value;
 
         if (!in_array($offset, $this->model->getTranslatableAttributes())) {
-            return $this->model->$offset = $value;
+            $this->model->$offset = $value;
+
+            return;
         }
 
         $this->attributes[$offset]['modified'] = true;
     }
 
-    public function offsetExists($offset)
+    public function offsetExists($offset): bool
     {
         return isset($this->attributes[$offset]);
     }
 
-    public function offsetUnset($offset)
+    public function offsetUnset($offset): void
     {
         unset($this->attributes[$offset]);
     }
@@ -318,7 +322,7 @@ class Translator implements ArrayAccess, JsonSerializable
         return call_user_func_array([$this->model, $method], $arguments);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return array_map(function ($array) {
             return $array['value'];

@@ -123,7 +123,7 @@ class MenuItem extends Model
         $order = 1;
 
         $item = $this->where('parent_id', '=', $parent)
-            ->orderBy('order', 'DESC')
+            ->orderBy('order', 'desc')
             ->first();
 
         if (!is_null($item)) {

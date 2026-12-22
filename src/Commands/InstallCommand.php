@@ -72,7 +72,7 @@ class InstallCommand extends Command
 
     public function fire(Filesystem $filesystem)
     {
-        return $this->handle($filesystem);
+        $this->handle($filesystem);
     }
 
     /**

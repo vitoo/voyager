@@ -6,7 +6,7 @@ use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use TCG\Voyager\Facades\Voyager;
 
 /**
- * @property  \Illuminate\Database\Eloquent\Collection  roles
+ * @property \Illuminate\Database\Eloquent\Collection $roles
  */
 trait VoyagerUser
 {
