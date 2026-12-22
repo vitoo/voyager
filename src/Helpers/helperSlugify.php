@@ -4,7 +4,7 @@ if (!function_exists('isBreadSlugAutoGenerator')) {
     /**
      * Check if a field slug can be auto generated.
      *
-     * @param json $options
+     * @param \stdClass $options
      *
      * @return string HTML output.
      */

@@ -80,6 +80,8 @@ class VoyagerController extends Controller
 
     public function assets(Request $request)
     {
+        $path = null;
+
         try {
             if (class_exists(\League\Flysystem\Util::class)) {
                 // Flysystem 1.x
@@ -94,7 +96,7 @@ class VoyagerController extends Controller
             abort(404);
         }
 
-        if (File::exists($path)) {
+        if ($path !== null && File::exists($path)) {
             $mime = '';
             if (Str::endsWith($path, '.js')) {
                 $mime = 'text/javascript';

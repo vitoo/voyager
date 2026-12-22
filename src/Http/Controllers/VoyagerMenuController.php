@@ -145,7 +145,7 @@ class VoyagerMenuController extends Controller
      *
      * @param array $data menu data
      *
-     * @return JSON translated item
+     * @return \Illuminate\Http\JsonResponse|string translated item
      */
     protected function prepareMenuTranslations(&$data)
     {

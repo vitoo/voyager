@@ -33,11 +33,21 @@ Keep it disabled in production.
 
 Regression tests for these fixes are in `tests/SecurityFixesTest.php`.
 
-### Not included
+### Removed code and bug fixes
 
-- The Database Manager stays disabled (Doctrine DBAL is no longer part of Laravel), as in upstream 1.8.0.
-  Manage the schema with migrations.
-- Upstream commits `d719fe02` (relation sorting) and the dependency updates of branch 1.8 are not merged.
+- **Database Manager removed** (create, edit and drop tables from the admin): it depended on Doctrine DBAL, which is no
+  longer part of Laravel, and could not run. The Doctrine-based `Database/*` classes (`DatabaseUpdater`, column types,
+  platforms, `Table`, `Column`, `Index`, `ForeignKey`), the `TableAdded/Updated/Deleted` events, its views and its menu entry
+  are gone. Manage the schema with migrations. `voyager.database.show` (columns of a table, used by the BREAD builder) is kept.
+- `SchemaManager::describeTable()` returns columns keyed by name with `null` as `YES`/`NO` and `key` as `PRI`/`UNI`/`IND`
+  (the BREAD builder expected this format; the previous code returned a numbered list and an inverted `null`).
+- BREAD builder: `store` and `update` failures are now caught (the `Exception` import was missing, so they ended as a 500).
+- `voyager-assets` returns a 404 instead of an undefined-variable error when no Flysystem path normalizer is found.
+- `hasPermissionOrFail()` no longer passes `null` as challenge to `UnauthorizedHttpException` (a `TypeError` with recent Symfony versions).
+- Media upload: `exists()` no longer receives an unused second argument, `{random:N}` file names cast `N` to an integer.
+- Static analysis (PHPStan level 5 with Larastan): 325 errors before, 139 now, the rest is mostly Eloquent magic properties and relations.
+
+Upstream commits `d719fe02` (relation sorting) and the dependency updates of branch 1.8 are not merged.
 
 ## Installation
 
@@ -88,7 +98,6 @@ composer install
 ```
 
 Continuous integration runs the suite on PHP 8.2 to 8.4 with Laravel 11, 12 and 13.
-`DatabaseTest` is skipped (Database Manager disabled).
 
 ## Usage documentation
 

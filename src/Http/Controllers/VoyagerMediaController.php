@@ -270,7 +270,7 @@ class VoyagerMediaController extends Controller
             }
 
             if (!$request->has('filename') || $request->get('filename') == 'null') {
-                while (Storage::disk($this->filesystem)->exists(Str::finish($request->upload_path, '/').$name.'.'.$extension, $this->filesystem)) {
+                while (Storage::disk($this->filesystem)->exists(Str::finish($request->upload_path, '/').$name.'.'.$extension)) {
                     $name = get_file_name($name);
                 }
             } else {
@@ -282,7 +282,7 @@ class VoyagerMediaController extends Controller
                 }
                 if (Str::contains($name, '{random:')) {
                     $name = preg_replace_callback('/\{random:([0-9]+)\}/', function ($random) {
-                        return Str::random($random[1]);
+                        return Str::random((int) $random[1]);
                     }, $name);
                 }
             }

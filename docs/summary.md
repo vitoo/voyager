@@ -29,7 +29,6 @@
 * [Routing](core-concepts/routing.md)
 * [Media Manager](core-concepts/media-manager.md)
 * [Menus and Menu Builder](core-concepts/menus-and-menu-builder.md)
-* [Database Manager](core-concepts/database-manager.md)
 * [Settings](core-concepts/settings.md)
 * [Compass](core-concepts/compass.md)
 * [Roles and Permissions](core-concepts/roles-and-permissions.md)

@@ -35,7 +35,7 @@ class MediaPickerHandler extends AbstractHandler
             }
             if (Str::contains($options->base_path, '{random:')) {
                 $options->base_path = preg_replace_callback('/\{random:([0-9]+)\}/', function ($random) {
-                    return Str::random($random[1]);
+                    return Str::random((int) $random[1]);
                 }, $options->base_path);
             }
             if (!$dataTypeContent->getKey()) {
