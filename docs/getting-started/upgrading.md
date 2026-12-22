@@ -17,4 +17,4 @@ If there are any errors in the console and you changed the TinyMCE configuration
 
 ### Troubleshooting
 
-Be sure to ask us on our slack channel if you are experiencing any issues and we will try and assist. Thanks.
+If you run into issues, please [open an issue](https://github.com/vitoo/voyager/issues).

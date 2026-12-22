@@ -3,13 +3,8 @@ name: Tests
 on:
   push:
     branches:
-      - '1.*'
+      - laravel-13
   pull_request:
-    types:
-      - synchronize
-      - opened
-      - edited
-      - reopened
 
 jobs:
   test:
@@ -18,50 +13,49 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: [8.1, 8.2, 8.3]
-        laravel: ['11.*']
+        php: ['8.2', '8.3', '8.4']
+        laravel: ['11.*', '12.*', '13.*']
         exclude:
-          - php: 8.1
-            laravel: 11.*
+          - php: '8.2'
+            laravel: '13.*'
 
     name: 'PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}'
 
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v4
 
-      # Configure PHP
       - name: Select PHP version
-        uses: shivammathur/setup-php@master
+        uses: shivammathur/setup-php@v2
         with:
           php-version: '${{ matrix.php }}'
           extensions: mbstring, pdo_sqlite, fileinfo, gd
           coverage: none
 
-      # Configure NPM
-      - uses: actions/setup-node@v1
-        with:
-          node-version: '16.x'
-
-      # Install PHP dependencies
       - name: Install Composer dependencies
-        run: composer require "illuminate/support:${{ matrix.laravel }}"
+        run: composer require "illuminate/support:${{ matrix.laravel }}" --no-interaction --no-progress
 
-      # Display installed laravel version
-      - name: Show laravel version
+      - name: Show Laravel version
         run: composer show laravel/framework
 
-      # Generate vendor symlink
-      - name: Generate vendor symlink
-        run: ./vendor/bin/testbench
-
-      # Install NPM dependencies
-      - name: Install Dependencies
-        run: npm install
-
-      # Build static assets
-      - name: Compile Assets
-        run: npm run prod
-
-      # Run phpunit tests
       - name: Run tests
         run: ./vendor/bin/phpunit --no-coverage
+
+  coverage:
+    runs-on: ubuntu-latest
+    name: Coverage (PHP 8.3 / Laravel 13)
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select PHP version
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, fileinfo, gd
+          coverage: pcov
+
+      - name: Install Composer dependencies
+        run: composer require "illuminate/support:13.*" --no-interaction --no-progress
+
+      - name: Run tests with coverage
+        run: ./vendor/bin/phpunit --coverage-text --coverage-filter src

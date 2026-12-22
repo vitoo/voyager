@@ -1,116 +1,102 @@
-<p align="center"><a href="https://voyager.devdojo.com" target="_blank"><img width="400" src="https://s3.amazonaws.com/thecontrolgroup/voyager.png"></a></p>
+# Voyager (fork) – Laravel 11 to 13 with security fixes
 
-> Voyager is built with Vue and Bootstrap. If you are looking for a Laravel Starter Kit built that uses Livewire and Tailwind, you may be interested in checking out [Genesis](https://github.com/thedevdojo/genesis)
+`vitoo/voyager` is a maintained fork of [Voyager](https://github.com/thedevdojo/voyager) 1.8.0
+(`tcg/voyager`), the BREAD admin panel for Laravel. It is a drop-in replacement: the namespace
+(`TCG\Voyager`), the routes, the views and the database schema are unchanged.
 
-<p align="center"><a href="https://github.com/thedevdojo/genesis" target="_blank"><img src="https://github.com/thedevdojo/voyager/assets/601261/6ffa6ac4-ea1e-4c8a-8360-b347377b8201" height="auto" width="100%"></a></p>
+Upstream has not published a release since October 2024 and has no fix for the vulnerabilities listed
+below. This fork exists to keep Voyager usable on current Laravel versions.
 
-<p align="center">
-<a href="https://packagist.org/packages/tcg/voyager"><img src="https://poser.pugx.org/tcg/voyager/downloads.svg?format=flat" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/tcg/voyager"><img src="https://poser.pugx.org/tcg/voyager/v/stable.svg?format=flat" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/tcg/voyager"><img src="https://poser.pugx.org/tcg/voyager/license.svg?format=flat" alt="License"></a>
-<a href="https://github.com/larapack/awesome-voyager"><img src="https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg" alt="Awesome Voyager"></a>
-</p>
+## What changed compared to upstream 1.8.0
 
-# **V**oyager - The Missing Laravel Admin
-Made with ❤️ by [The Control Group](https://www.thecontrolgroup.com)
+### Compatibility
 
-![Voyager Screenshot](https://s3.amazonaws.com/thecontrolgroup/voyager-screenshot.png)
+- Laravel 11, 12 and 13 (`illuminate/support` `11.*|^12.0|^13.0`), PHP 8.2 to 8.4.
+- The `Image` alias no longer collides with the `Image` facade added in Laravel 13: image handling
+  uses its own Intervention manager (`app('voyager.image')`) instead of the `Intervention\Image\Facades\Image` facade, and the Intervention service provider is no longer registered.
+- `voyager:make:model` is declared with a `$signature` (Laravel 13 builds `make:model` from its signature, so the
+  command name and the `--softdelete` option were ignored).
+- `role_id` migration: explicit `->nullable()` (`change()` no longer keeps column modifiers since Laravel 11).
+- Test suite repaired for PHPUnit 12 and Laravel 13.
 
-Website & Documentation: https://voyager.devdojo.com/
+### Security
 
-Video Tutorial Here: https://voyager.devdojo.com/academy/
+| Advisory | Issue | Status in this fork |
+|---|---|---|
+| CVE-2025-32931 | Argument injection through Compass (`php artisan` command run from the admin) | **Fixed**: Compass only runs commands listed in `voyager.compass_allowed_commands` (empty by default), arguments are restricted to a safe character set. |
+| CVE-2024-55415 | Path traversal in Compass (log files) | **Fixed**: log names must be base64 of a bare `*.log` file name inside `storage/logs`; absolute paths and `..` are refused (404). |
+| CVE-2024-55417 | File type check bypass on `/admin/media/upload` (web shell upload) | **Fixed**: executable and active-content extensions (`php*`, `phtml`, `phar`, `htaccess`, `html`, `svg`, `js`, …) are refused on any part of the file name, `..`, backslashes and control characters are refused in the upload path and file name. |
+| CVE-2024-55416 | Reflected XSS in Compass | **Mitigated, not specifically patched**: the exact injection point was not identified. Compass views escape their output, Compass no longer runs commands, and forged input is rejected. |
 
-Join our Slack chat: https://voyager-slack-invitation.herokuapp.com/
+Compass is still disabled outside the `local` environment unless `voyager.compass_in_production` is `true`.
+Keep it disabled in production.
 
-View the Voyager Cheat Sheet: https://voyager-cheatsheet.ulties.com/
+Regression tests for these fixes are in `tests/SecurityFixesTest.php`.
 
-<hr>
+### Not included
 
-Laravel Admin & BREAD System (Browse, Read, Edit, Add, & Delete), supporting Laravel 8 and newer!
+- The Database Manager stays disabled (Doctrine DBAL is no longer part of Laravel), as in upstream 1.8.0.
+  Manage the schema with migrations.
+- Upstream commits `d719fe02` (relation sorting) and the dependency updates of branch 1.8 are not merged.
 
-> Want to use Laravel 6 or 7? Use [Voyager 1.5](https://github.com/the-control-group/voyager/tree/1.5)
-
-> Want to use Laravel 8 or 9? Use [Voyager 1.6](https://github.com/the-control-group/voyager/tree/1.6)
-
-> Want to use Laravel 10? Use [Voyager 1.7](https://github.com/the-control-group/voyager/tree/1.7)
-
-## Installation Steps
-
-> [!WARNING]
-> As of Laravel 11 the Doctrine DBAL package has been removed from Laravel. This currently breaks the Voyager Database Manager. We are working on a fix for this, but in the meantime, you can just use the Laravel Database migrations to manage your database instead.
-
-### 1. Require the Package
-
-After creating your new Laravel application you can include the Voyager package with the following command:
+## Installation
 
 ```bash
-composer require tcg/voyager
+composer require vitoo/voyager
 ```
 
-> If you are installing this on Laravel 10, we are working on getting a permanent release available; however, you can still use this with Larvel 10 by requiring the following:
+The package declares `replace: tcg/voyager`, so packages that depend on `tcg/voyager` keep working.
+To migrate an existing project, replace `tcg/voyager` with `vitoo/voyager` in `composer.json` and run
+`composer update vitoo/voyager`.
+
+Add your database credentials and `APP_URL` to `.env`, then run the installer:
 
 ```bash
-composer require tcg/voyager dev-1.6-l10
+php artisan voyager:install              # without dummy data
+php artisan voyager:install --with-dummy # with 1 admin account (if no user exists), pages, posts, categories and settings
 ```
 
-### 2. Add the DB Credentials & APP_URL
+With dummy data, the admin account is `admin@admin.com` / `password` (only created when there is no user yet).
+Change it immediately outside local development.
 
-Next make sure to create a new database and add your database credentials to your .env file:
-
-```
-DB_HOST=localhost
-DB_DATABASE=homestead
-DB_USERNAME=homestead
-DB_PASSWORD=secret
-```
-
-You will also want to update your website URL inside of the `APP_URL` variable inside the .env file:
-
-```
-APP_URL=http://localhost:8000
-```
-
-### 3. Run The Installer
-
-Lastly, we can install voyager. You can do this either with or without dummy data.
-The dummy data will include 1 admin account (if no users already exists), 1 demo page, 4 demo posts, 2 categories and 7 settings.
-
-To install Voyager without dummy simply run
-
-```bash
-php artisan voyager:install
-```
-
-If you prefer installing it with dummy run
-
-```bash
-php artisan voyager:install --with-dummy
-```
-
-And we're all good to go!
-
-Start up a local development server with `php artisan serve` And, visit [http://localhost:8000/admin](http://localhost:8000/admin).
-
-## Creating an Admin User
-
-If you did go ahead with the dummy data, a user should have been created for you with the following login credentials:
-
->**email:** `admin@admin.com`   
->**password:** `password`
-
-NOTE: Please note that a dummy user is **only** created if there are no current users in your database.
-
-If you did not go with the dummy user, you may wish to assign admin privileges to an existing user.
-This can easily be done by running this command:
+To give admin rights to an existing user, or to create one:
 
 ```bash
 php artisan voyager:admin your@email.com
-```
-
-If you did not install the dummy data and you wish to create a new admin user, you can pass the `--create` flag, like so:
-
-```bash
 php artisan voyager:admin your@email.com --create
 ```
 
-And you will be prompted for the user's name and password.
+Then visit `/admin`.
+
+## Configuration added by this fork
+
+```php
+// config/voyager.php
+
+// Compass is available outside the local environment only when this is true.
+'compass_in_production' => false,
+
+// Artisan commands that can be run from the Compass "Commands" tab (exact names). Empty: nothing runs.
+'compass_allowed_commands' => [],
+```
+
+## Tests
+
+```bash
+composer install
+./vendor/bin/phpunit
+```
+
+Continuous integration runs the suite on PHP 8.2 to 8.4 with Laravel 11, 12 and 13.
+`DatabaseTest` is skipped (Database Manager disabled).
+
+## Usage documentation
+
+Usage is unchanged from upstream, see the [`docs`](docs) folder and the
+[upstream documentation](https://voyager-docs.devdojo.com/).
+
+## Credits and license
+
+Voyager was created by [The Control Group](https://www.thecontrolgroup.com) and is maintained upstream
+by [DevDojo](https://github.com/thedevdojo/voyager). This fork keeps the original MIT license
+([`license`](license)); all credit for the original work goes to the upstream authors and contributors.
